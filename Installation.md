@@ -113,3 +113,9 @@ FROM webdevops/php-apache:7.3
 COPY --chown=application . /app
 ENV WEB_DOCUMENT_ROOT=/app/public
 ```
+`Run`
+```bash
+sudo docker build -t pastefy:4.1 .
+# Running in background (Remove the -d if you dont want that)
+sudo docker run -d -p 80:80 pastefy:4.1
+```
