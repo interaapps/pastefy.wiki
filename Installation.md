@@ -6,6 +6,7 @@ Requirements:
 - Apache or NGinx Server
 - SSH Access (Or you will migrate the database by yourself)
 - The WebPath is changeable
+- ZipArchive enabled (for uppm)
 
 ### Downloading `In your website folder`
 ```bash
@@ -14,6 +15,7 @@ cd /var/www
 
 sudo git clone https://github.com/interaapps/pastefy.git
 sudo cp env.template.json env.json
+sudo php uppm.php install
 
 # Editing the config
 sudo nano env.json
