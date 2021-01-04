@@ -49,38 +49,8 @@ php cli migrate database PastefySessions
 php cli migrate database PastefyFolder
 ```
 
-Or insert it directly `This could be outdated, if you can you should use the first method`
-```sql
-CREATE TABLE IF NOT EXISTS `paste` (
-    `id` VARCHAR(8) UNIQUE  ,
-    `title` TEXT  ,
-    `content` TEXT  ,
-    `password` TEXT  ,
-    `folder` TEXT  ,
-    `userid` INT  ,
-    `encrypted` INT  ,
-    `created` DATE  
-)
-```
-
-```sql
-CREATE TABLE IF NOT EXISTS `pastefy_sessions` (
-    `id` VARCHAR(8) UNIQUE  ,
-    `session_id` TEXT  ,
-    `userid` INT  ,
-    `user_key` TEXT  
-)
-```
-
-```sql
-CREATE TABLE IF NOT EXISTS `pastefy_folder` (
-    `id` VARCHAR(8) UNIQUE  ,
-    `title` TEXT  ,
-    `userid` INT  ,
-    `parent` TEXT  ,
-    `created` DATE  
-)
-```
+Or insert it directly:
+https://pastefy.ga/M27SDDIF
 
 
 ### Apache Configs
