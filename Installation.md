@@ -42,14 +42,7 @@ Before using you have to set up the database!
 ```
 
 ### Migrating database
-`Information` Go to the pastefy folder (Not pastefy/public)
-```bash
-php cli migrate database Paste
-php cli migrate database PastefySessions
-php cli migrate database PastefyFolder
-```
-
-Or insert it directly:
+Insert this SQL-Query (For Example in PHPMyAdmin):
 https://pastefy.ga/M27SDDIF
 
 
