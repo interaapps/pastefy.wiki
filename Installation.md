@@ -1,86 +1,20 @@
-Install:
+.env file
+```env
+http.server.port=1337
+HTTP_SERVER_CORS=*
 
-Requirements:
-- PHP 7.1 or higher
-- MySQL (Or other SQL Database servers that works with PHP-PDO)
-- Apache or NGinx Server
-- SSH Access (Or you will migrate the database by yourself)
-- The WebPath is changeable
-- ZipArchive enabled (for uppm)
+DATABASE_DRIVER=mysql
+DATABASE_NAME=test
+DATABASE_USER=test
+DATABASE_PASSWORD=test
+DATABASE_HOST=db
+DATABASE_PORT=3306
 
-### Downloading `In your website folder`
-```bash
-# optionial
-cd /var/www
-
-sudo git clone https://github.com/interaapps/pastefy.git
-sudo cp env.template.json env.json
-sudo php uppm.php install
-
-# Editing the config
-sudo nano env.json
+AUTH_PROVIDER=none
 ```
 
-### Configuration `env.json`
-Before using you have to set up the database!
-```json
-{
-    "databases": {
-        "main": {
-            "driver": "mysql",
-            "username": "USERNAME",
-            "password": "PASSWORD",
-            "database": "pastefy",
-            "server": "localhost",
-            "port": 3306
-        }
-    },
-    "Auth": {
-        "usingIaAuth": false,
-        "returnurl":"https://accounts.interaapps.de/oauth/<ID>",
-        "key":"API KEY"
-    }
-}
+Run Pastefy on port 8080
 ```
-
-### Migrating database
-Insert this SQL-Query (For Example in PHPMyAdmin):
-https://pastefy.ga/M27SDDIF
-
-
-### Apache Configs
-#### Example: /etc/apache2/sites-available
-```apache
-<VirtualHost *:80>
-	#ServerName www.example.com
-
-	ServerAdmin webmaster@localhost
-	
-        # Your pastefy path with /public  
-        DocumentRoot /var/www/pastefy/public
-
-	ErrorLog ${APACHE_LOG_DIR}/error.log
-	CustomLog ${APACHE_LOG_DIR}/access.log combined
-
-        # Added this line
-	<directory /var/www/pastefy>
-		AllowOverride All
-	</directory>
-</VirtualHost>
-```
-`Information` After editing apache files you have to reload apache (`sudo service apache2 reload`)
-
-### Docker
-
-```dockerfile
-FROM webdevops/php-apache:7.3
-
-COPY --chown=application . /app
-ENV WEB_DOCUMENT_ROOT=/app/public
-```
-`Run`
-```bash
-sudo docker build -t pastefy:4.1 .
-# Running in background (Remove the -d if you dont want that)
-sudo docker run -d -p 80:80 pastefy:4.1
+docker build -t pastefy:latest .
+docker run -p 8080:1337 pastefy:latest
 ```
