@@ -1,7 +1,9 @@
 
 # API
 
-# Header
+# Key
+You can get your API-Key from https://pastefy.ga/apikeys
+Header:
 ```
 x-auth-key: YOUR-API-KEY
 ```
