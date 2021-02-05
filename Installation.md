@@ -18,3 +18,7 @@ Run Pastefy on port 8080
 docker build -t pastefy:latest .
 docker run -p 8080:1337 pastefy:latest
 ```
+or
+```
+docker-compose up
+```
