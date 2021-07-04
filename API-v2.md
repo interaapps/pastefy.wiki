@@ -5,7 +5,7 @@
 You can get your API-Key from https://pastefy.ga/apikeys
 Header:
 ```
-x-auth-key: YOUR-API-KEY
+Authorization: Bearer YOUR-API-KEY
 ```
 
 # Paste Requests
