@@ -10,6 +10,20 @@ x-auth-key: YOUR-API-KEY
 
 # Paste Requests
 
+### `GET` https://pastefy.ga/api/v2/paste/{id}
+Response: [#Paste](#paste)
+Example:
+```json
+{
+	"id":"A9aK4sU0",
+	"title": "",
+	"content": "",
+	"encrypted": false,
+	"user_id": 53,
+	"created": "2021-01-31 19:55:33.0",
+	"exists":true
+}
+```
 
 ### `POST` https://pastefy.ga/api/v2/paste
 Request Example
@@ -29,18 +43,21 @@ Response: [#Paste](#paste)
 }
 ```
 
-### `GET` https://pastefy.ga/api/v2/paste/{id}
-Response: [#Paste](#paste)
-Example:
+### `PUT` https://pastefy.ga/api/v2/paste/{id}
+Edit a paste
+Request Example
 ```json
 {
-	"id":"A9aK4sU0",
-	"title": "",
-	"content": "",
-	"encrypted": false,
-	"user_id": 53,
-	"created": "2021-01-31 19:55:33.0",
-	"exists":true
+	"title": "test.txt",
+	"content": "I am edited!"
+}
+```
+Returns
+Response: [#Paste](#paste)
+```json
+{
+	"success": true,
+	"paste": #Paste Response
 }
 ```
 
@@ -120,8 +137,8 @@ Example:
 URL-Params
 Key|Description
 -|-
-alreadyRead|if set it shows only not already received notifications
-already_read|if set it shows only non read notifications 
+not_read|if set it shows only not already received notifications
+not_received|if set it shows only non received notifications
 
 The Request sets every notification to received
 
