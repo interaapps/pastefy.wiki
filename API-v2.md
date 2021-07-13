@@ -82,7 +82,7 @@ Response: [#Folder](#folder)
 ```json
 {
 	"success": true,
-	"paste": #Folder Response
+	"folder": #Folder Response
 }
 ```
 
